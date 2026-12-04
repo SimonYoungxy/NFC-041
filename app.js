@@ -73,7 +73,12 @@ card.addEventListener('keydown', (e) => {
   }
 });
 
+const isFirstVisit = !store.get(CONFIG.keyWishSeen);
+let pendingFlip = isFirstVisit;
+
 window.addEventListener('load', () => {
+  // 首访会被祝福弹层盖住，等关掉弹层再翻
+  if (isFirstVisit) return;
   setTimeout(() => setFlipped(true), 1100);
   setTimeout(() => setFlipped(false), 3300);
 });
@@ -120,7 +125,16 @@ function closeWish() {
   overlay.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   if (confettiStop) { confettiStop(); confettiStop = null; }
-  celebrate();
+
+  if (pendingFlip) {
+    // 收下祝福 → 卡片翻一圈 → 高光徽章
+    pendingFlip = false;
+    setTimeout(() => setFlipped(true), 200);
+    setTimeout(() => setFlipped(false), 1500);
+    setTimeout(celebrate, 1600);
+  } else {
+    celebrate();
+  }
 }
 
 /* ---- 收集成就高光 ---- */
@@ -153,9 +167,9 @@ replayBtn.addEventListener('click', () => {
 });
 
 // 只有第一次进来才自动弹
-if (!store.get(CONFIG.keyWishSeen)) {
+if (isFirstVisit) {
   store.set(CONFIG.keyWishSeen, '1');
-  setTimeout(() => openWish(true), 1900);
+  setTimeout(() => openWish(true), 380);
 }
 
 /* ---------------- ⑤ 撒花 ---------------- */
