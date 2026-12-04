@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>No.041</title>
+<link rel="stylesheet" href="style.css?v=16">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23E30613'/><text x='50' y='72' font-size='60' font-family='Helvetica' font-weight='600' fill='white' text-anchor='middle'>1</text></svg>">
+</head>
+<body>
+
+<main>
+
+  <!-- ① 首屏：卡片 + 标题，滚动时轻微缩放上移 -->
+  <section class="hero" data-out>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <p class="eyebrow reveal">NFC COLLECTIBLE · No.041</p>
+
+    <div class="card-stage">
+      <div class="card-float">
+        <div class="card3d" id="card3d" role="button" tabindex="0" aria-label="卡片">
+          <div class="face front">
+            <img src="assets/card-front.png" alt="" draggable="false">
+            <i class="gloss"></i>
+          </div>
+          <div class="face back">
+            <img src="assets/card-back.png" alt="" draggable="false">
+            <i class="gloss"></i>
+          </div>
+        </div>
+      </div>
+      <div class="shine" id="shine" aria-hidden="true"></div>
+      <div class="badge-hit" id="badgeHit" role="button" tabindex="0" aria-label="1966"></div>
+      <div class="champ" id="champ" aria-hidden="true"><b>1966</b><span>WORLD CHAMPIONS</span></div>
+      <div class="ach" id="ach"><b>ACHIEVEMENT</b><span>收集完成 · No.041</span></div>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="l1 reveal">这都被你</span>
+      <span class="l2 reveal">发现了</span>
+    </h1>
+  </section>
+
+  <!-- ② 天数 -->
+  <section class="days">
+    <p class="eyebrow reveal">COLLECTED</p>
+    <div class="days-num reveal">
+      <span id="days">1</span><i>天</i>
+    </div>
+    <p class="days-cap reveal">自 <b id="firstDate">—</b> 起</p>
+  </section>
+
+  <!-- ③ 祝福 -->
+  <section class="wish">
+    <button class="wish-quote reveal" id="replayWish" type="button">
+      <span class="q">愿你往后的每一岁，</span>
+      <span class="q dim">无惧加时，<br>亦能游刃有余。</span>
+      <i class="q-mark" aria-hidden="true">↺</i>
+    </button>
+  </section>
+
+  <!-- ④ 赖斯 -->
+  <section class="rice">
+    <p class="eyebrow reveal">THE PLAYER</p>
+    <h2 class="reveal">Declan<br>Rice</h2>
+
+    <div class="shots">
+      <div class="shot-row"><div class="shot-track" data-row="0"></div></div>
+      <div class="shot-row"><div class="shot-track rev" data-row="1"></div></div>
+    </div>
+  </section>
+
+  <!-- ⑤ 英格兰 -->
+  <section class="england">
+    <div class="band" aria-hidden="true">
+      <div class="band-track">
+        <span>THREE LIONS · WEMBLEY · 1966 · </span><span>THREE LIONS · WEMBLEY · 1966 · </span>
+      </div>
+    </div>
+
+    <div class="england-tile" id="englandTile" role="button" tabindex="0" aria-label="England">
+      <div class="et-inner">
+        <div class="et-face et-front">
+          <div class="cross" aria-hidden="true"><i></i><i></i></div>
+          <b>THREE LIONS</b>
+          <span>ENGLAND</span>
+        </div>
+        <div class="et-face et-back">
+          <img src="assets/england-back.jpg" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 页脚 -->
+  <footer>
+    <p class="tease reveal">更多精彩，<span>敬请期待</span></p>
+    <div class="signal">
+      <span class="sig-dot"></span>
+      <span class="sig-label">服务器剩余</span>
+      <button class="sig-time" id="sigTime" type="button">—</button>
+      <button class="renew" id="renew" type="button" aria-label="为友谊添一把火">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13.5 .67s.74 2.65.74 4.8c0 2.06-1.62 3.73-3.73 3.73-2.07 0-3.73-1.62-3.73-3.73l.04-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+        </svg>
+      </button>
+    </div>
+    <p class="sig-note" id="sigNote"></p>
+    <p class="credits">No.041 / 041</p>
+    <p class="credits photo-credit">Photos via Wikimedia Commons · CC0 / CC BY / CC BY-SA</p>
+  </footer>
+
+</main>
+
+<!-- 首次弹层 -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <canvas class="confetti" id="confetti"></canvas>
+  <div class="ov-inner">
+    <p class="ov-kicker">COLLECTED · No.041</p>
+    <h2 class="ov-title">HAPPY<br><span>BIRTHDAY</span></h2>
+    <p class="ov-text">
+      从今天起，这张卡属于你了。<br>
+      它会记得你靠近它的第一天。
+    </p>
+    <button class="solid-btn" id="closeOv">收下它</button>
+  </div>
+</div>
+
+<script src="app.js?v=16"></script>
+</body>
+</html>
